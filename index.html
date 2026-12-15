@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News Island — the world's headlines, as a cozy map</title>
+    <meta name="description" content="Hover anywhere on a cozy island-style world map to see what's happening there right now." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="map"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="leaf">🍃</span>
+          <span>News Island</span>
+        </div>
+        <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+        <div class="clock" id="clock">
+          <div class="clock-time"></div>
+          <div class="clock-date"></div>
+        </div>
+      </header>
+
+      <div class="zoom-controls">
+        <button id="zoom-in" aria-label="Zoom in">＋</button>
+        <button id="zoom-out" aria-label="Zoom out">－</button>
+        <button id="zoom-home" aria-label="Show whole world">🌏</button>
+      </div>
+
+      <div class="hint" id="hint">
+        <span>🖱️ Hover to peek</span><span>👆 Click to read</span><span>🔍 Scroll to zoom into states & cities</span>
+      </div>
+
+      <div class="bubble" id="bubble" hidden></div>
+
+      <aside class="panel" id="panel" aria-hidden="true">
+        <div class="panel-inner">
+          <button class="panel-close" id="panel-close" aria-label="Close">✕</button>
+          <div class="nametag" id="panel-tag"></div>
+          <div class="panel-sub" id="panel-sub"></div>
+          <div class="panel-body" id="panel-body"></div>
+          <footer class="panel-foot">Headlines via the GDELT Project · last 48 hours</footer>
+        </div>
+      </aside>
+
+      <div class="loading" id="loading">
+        <div class="loading-island">🏝️</div>
+        <div>Unfolding the map…</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
